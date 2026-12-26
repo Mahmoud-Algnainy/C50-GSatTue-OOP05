@@ -63,6 +63,21 @@
 
             #endregion
 
+            #region Part 01 — Theoretical Questions Q4: Extension Methods
+            // a) What is an Extension Method?
+            // A static method that adds a new method to an existing class without changing its source code.
+
+            // b) What keyword must be used in the first parameter of an extension method?
+            // "this" keyword.
+
+            // c) Where must an extension method be declared?
+            // Inside a static class, as a static method.
+
+            // d) Can an extension method access private members of the class it extends?
+            // No. It is a normal static method outside the class, so it can only use public members.
+
+            #endregion
+
 
         }
     }
