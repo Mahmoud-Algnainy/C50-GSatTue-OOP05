@@ -78,6 +78,22 @@
 
             #endregion
 
+            #region Part 01 — Theoretical Questions Q5: Partial Classes and Partial Methods
+            // a) What is a Partial Class?
+            // A class whose definition is split across two or more files using the "partial" keyword.
+            // The compiler merges all the parts into one class.
+
+            // b) Why would a developer split one class into multiple files?
+            // To let several developers work on it at the same time, and to keep generated code separate.
+
+            // c) What is a Partial Method?
+            // A method declared in one part of a partial class, and implemented in another part of the same class.
+
+            // d) What happens if a declared partial method has no implementation?
+            // The compiler removes the declaration and every call to it, so there is no error.
+
+            #endregion
+
 
         }
     }
