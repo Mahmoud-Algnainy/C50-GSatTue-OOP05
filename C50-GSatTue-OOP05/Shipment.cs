@@ -4,12 +4,13 @@ using System.Text;
 
 namespace C50_GSatTue_OOP05
 {
-    internal abstract class Shipment
+    internal abstract partial class Shipment
     {
         private string trackingCode;
         private string description;
         private decimal weight;
         private decimal deliveryFee;
+        public static int TotalShipmentsCreated;
 
 
         public string TrackingCode
@@ -34,6 +35,17 @@ namespace C50_GSatTue_OOP05
         {
             get { return deliveryFee; }
             private set { if (value > 0) deliveryFee = value; }
+        }
+       
+        static Shipment()
+        {
+            TotalShipmentsCreated = 0;
+            Console.WriteLine("Shipment System Initialized\n");
+        }
+
+        public static int GetTotalShipmentsCreated()
+        {
+            return TotalShipmentsCreated;
         }
 
         public void UpdateWeight(decimal newWeight)
@@ -73,6 +85,7 @@ namespace C50_GSatTue_OOP05
             Description = description;
             Weight = weight;
             DeliveryFee = deliveryFee;
+            TotalShipmentsCreated++;
         }
 
         public void UpdateDeliveryFee(decimal newFee)
@@ -85,5 +98,27 @@ namespace C50_GSatTue_OOP05
         public string ShipmentType { get { return Title; } }
 
         public abstract void PrintShipment();
+
+        public Shipment ShallowCopy()
+        {
+            return (Shipment)MemberwiseClone();
+        }
+
+        public Shipment DeepCopy()
+        {
+            Shipment copy = (Shipment)MemberwiseClone();
+            copy.Destination = new DeliveryAddress(Destination.City, Destination.Street, Destination.BuildingNumber);
+            return copy;
+        }
+
+        public Shipment CopyShipment()
+        {
+            return DeepCopy();
+        }
+
+        partial void OnTrackingStatusChanged(string newStatus)
+        {
+            Console.WriteLine($"Tracking status changed to: {newStatus}");
+        }
     }
 }

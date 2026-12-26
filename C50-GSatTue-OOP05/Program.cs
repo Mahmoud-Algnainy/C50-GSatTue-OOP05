@@ -94,7 +94,109 @@
 
             #endregion
 
+            #region Part 02 — Practical
 
+            // 7. Static class: title and separators
+            DeliveryUtilities.PrintSystemTitle();
+            Console.WriteLine();
+
+            // 5, 6. First use of Shipment runs the static constructor (prints "Shipment System Initialized")
+            Shipment.GetTotalShipmentsCreated();
+
+            DeliveryUtilities.PrintSystemTitle("Creating Shipments...");
+            Console.WriteLine();
+
+            StandardShipment standard = new StandardShipment("SH001", "Laptop", 3, 80,
+                new DeliveryAddress("Cairo", "Tahrir Street", 15));
+            Console.WriteLine("Standard Shipment Created");
+
+            ExpressShipment express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, 30,
+                new DeliveryAddress("Giza", "Pyramids Street", 7));
+            Console.WriteLine("Express Shipment Created");
+
+            InternationalShipment international = new InternationalShipment("SH003", "Television", 8, 120, 100, "Germany",
+                new DeliveryAddress("Berlin", "Main Street", 20));
+            Console.WriteLine("International Shipment Created");
+
+            // 4. Static field shared by all shipments
+            Console.WriteLine($"\nTotal Shipments Created : {Shipment.TotalShipmentsCreated}\n");
+
+            // 1. Object copying: reference assignment vs a real copy
+            DeliveryUtilities.PrintSystemTitle("Object Copying");
+            Console.WriteLine();
+
+            Shipment shipment1 = standard;
+            Shipment shipment2 = shipment1;   // copies the reference only
+            Console.WriteLine($"Original Shipment  : {shipment1.TrackingCode}");
+            Console.WriteLine($"Assigned Shipment  : {shipment2.TrackingCode}");
+            Console.WriteLine($"\nSame Object : {ReferenceEquals(shipment1, shipment2)}\n");
+
+            // 2. Shallow copy: the DeliveryAddress object is shared
+            DeliveryUtilities.PrintSeparator('-');
+            Console.WriteLine("Shallow Copy");
+            DeliveryUtilities.PrintSeparator('-');
+            Console.WriteLine();
+
+            Shipment shallow = standard.ShallowCopy();
+            Console.WriteLine($"Original Shipment Address : {standard.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {shallow.Destination.City}");
+            Console.WriteLine("\nChanging copied shipment address...\n");
+            shallow.Destination.City = "Giza";
+            Console.WriteLine($"Original Shipment Address : {standard.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {shallow.Destination.City}");
+            Console.WriteLine($"\nSame DeliveryAddress Object : {ReferenceEquals(standard.Destination, shallow.Destination)}\n");
+
+            standard.Destination.City = "Cairo";   // restore, so the deep copy demo starts from Cairo again
+
+            // 3. Deep copy: the DeliveryAddress object is independent
+            DeliveryUtilities.PrintSeparator('-');
+            Console.WriteLine("Deep Copy");
+            DeliveryUtilities.PrintSeparator('-');
+            Console.WriteLine();
+
+            Shipment deep = standard.DeepCopy();
+            Console.WriteLine($"Original Shipment Address : {standard.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {deep.Destination.City}");
+            Console.WriteLine("\nChanging copied shipment address...\n");
+            deep.Destination.City = "Giza";
+            Console.WriteLine($"Original Shipment Address : {standard.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {deep.Destination.City}");
+            Console.WriteLine($"\nSame DeliveryAddress Object : {ReferenceEquals(standard.Destination, deep.Destination)}\n");
+
+            // 8. Extension methods (the statuses are set silently through the property)
+            express.TrackingStatus = "Out For Delivery";
+            international.TrackingStatus = "Delivered";
+
+            DeliveryUtilities.PrintSystemTitle("Extension Methods");
+            Console.WriteLine();
+            Console.WriteLine(standard.GetSummary());
+            Console.WriteLine(express.GetSummary());
+            Console.WriteLine(international.GetSummary());
+            Console.WriteLine($"\nSH001 Is Delivered : {standard.IsDelivered()}");
+            Console.WriteLine($"SH003 Is Delivered : {international.IsDelivered()}\n");
+
+            // 9, 10. Tracking status through UpdateTrackingStatus (calls the partial method)
+            DeliveryUtilities.PrintSystemTitle("Tracking Status");
+            Console.WriteLine();
+            express.UpdateTrackingStatus("Out For Delivery");
+            Console.WriteLine();
+
+            // 6, 7. Static method and static class
+            DeliveryUtilities.PrintSystemTitle("Static Utilities");
+            Console.WriteLine();
+            DeliveryUtilities.PrintSystemTitle("Delivery Center", '-');
+            Console.WriteLine();
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}\n");
+
+            // 10. Partial method: declared in Shipment.Tracking.cs, implemented in Shipment.cs
+            DeliveryUtilities.PrintSystemTitle("Partial Method");
+            Console.WriteLine();
+            international.UpdateTrackingStatus("Delivered");
+            Console.WriteLine();
+
+            DeliveryUtilities.PrintSystemTitle("Assignment Completed");
+
+            #endregion
         }
     }
 }
