@@ -1,0 +1,14 @@
+﻿namespace C50_GSatTue_OOP05
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            #region Part 01 — Theoretical Questions Q1
+
+            Console.WriteLine("Hello, World!");
+
+            #endregion 
+        }
+    }
+}
