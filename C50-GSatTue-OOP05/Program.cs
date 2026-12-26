@@ -42,6 +42,27 @@
             // Deep Copy: the original stays Cairo, because each shipment has its own address object.
             #endregion
 
+            #region Part 01 — Theoretical Questions Q3: Static Members
+            // a) What is a static field, and how is it different from an instance field?
+            // A static field belongs to the class, so there is ONE copy shared by all objects
+            // An instance field belongs to each object, so every object has its own copy.
+
+            // b) What is a static method? Can a static method directly access instance members?
+            // A static method belongs to the class and is called without creating an object (ClassName.Method()).
+            // No, it cannot access instance members directly, because it has no "this" keyword and does not know which object to use.
+            // It can only access other static members.
+
+            // c) What is a static constructor, and when is it executed?
+            // A constructor with no access modifier and no parameters that initializes static members.
+            // It runs automatically, only once, before the first object is created or the first static member is used.
+            // It cannot be called manually.
+
+            // d) What is a static class? Can you create an object from a static class?
+            // A class that contains only static members and cannot be inherited.
+            // No, you cannot create an object from it. It is used for helper methods.
+
+            #endregion
+
 
         }
     }
